@@ -1,0 +1,14 @@
+{
+  "name": "oria-powerpoint-slide-size-skills",
+  "owner": {
+    "name": "Oria (Oria One Inc.)"
+  },
+  "plugins": [
+    {
+      "name": "oria-powerpoint-slide-size",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Inventory native PowerPoint slide dimensions and preflight a target canvas."
+    }
+  ]
+}

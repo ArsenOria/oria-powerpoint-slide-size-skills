@@ -1,0 +1,10 @@
+{
+  "name": "oria-powerpoint-slide-size",
+  "description": "Inventory native PowerPoint slide dimensions and preflight a target canvas.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Oria (Oria One Inc.)"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ArsenOria/oria-powerpoint-slide-size-skills"
+}

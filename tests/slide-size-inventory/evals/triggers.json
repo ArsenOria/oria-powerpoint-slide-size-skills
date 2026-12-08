@@ -1,0 +1,13 @@
+{
+  "skill": "slide-size-inventory",
+  "should_trigger": [
+    "What is the exact width and height of this PowerPoint deck?",
+    "Check the native aspect ratio of this PPTX and list its slide object bounds.",
+    "Read the slide size and inventory objects in display order."
+  ],
+  "should_not_trigger": [
+    "Preflight a target canvas from this existing slide-size inventory.",
+    "Redesign this PowerPoint title slide with editable elements.",
+    "Extract the speaker notes from this slide deck."
+  ]
+}

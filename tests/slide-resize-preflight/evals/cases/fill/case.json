@@ -1,0 +1,15 @@
+{
+  "script": "skills/slide-resize-preflight/scripts/check_resize.py",
+  "args": [
+    "widescreen-inventory.json",
+    "--width",
+    "10",
+    "--height",
+    "7.5",
+    "--unit",
+    "in",
+    "--mode",
+    "fill"
+  ],
+  "expected": "expected.md"
+}

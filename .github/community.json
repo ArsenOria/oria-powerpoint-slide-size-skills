@@ -1,0 +1,56 @@
+{
+  "project": "Oria - PowerPoint Slide Size Claude Skills",
+  "license": "MIT",
+  "year": 2026,
+  "holder": "Oria One Inc.",
+  "version": "0.1.0",
+  "release_date": "2026-12-08",
+  "release_summary": [
+    "Read native PowerPoint canvas dimensions and direct object geometry in presentation order.",
+    "Preflight a target size with centered fit or fill and report crossing and unassessed objects.",
+    "Ship synthetic examples, four exact-output evals, and two installed Claude Code run records."
+  ],
+  "independent": false,
+  "sources": [
+    {
+      "name": "Oria",
+      "url": "https://www.oria.one/",
+      "role": "Published Oria branding and product identity."
+    },
+    {
+      "name": "Oria connection FAQ",
+      "url": "https://www.oria.one/docs/connect/faq",
+      "role": "PowerPoint desktop and web behavior, and editable exports from Claude and ChatGPT connectors."
+    },
+    {
+      "name": "Oria billing and usage",
+      "url": "https://www.oria.one/docs/billing/overview",
+      "role": "Plan and usage details for the separate product."
+    },
+    {
+      "name": "Oria support",
+      "url": "https://www.oria.one/docs/help/contact",
+      "role": "Published contact address for the maintainers."
+    },
+    {
+      "name": "Microsoft PowerPoint slide size guide",
+      "url": "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides",
+      "role": "PowerPoint dimensions, aspect ratio presets, and resize workflow."
+    },
+    {
+      "name": "Microsoft PresentationML documentation",
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentations",
+      "role": "Presentation size and relationship-based slide list."
+    },
+    {
+      "name": "Claude Code plugin marketplaces",
+      "url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+      "role": "Marketplace and plugin manifest format."
+    }
+  ],
+  "security": {
+    "mode": "email",
+    "address": "support@oria.one"
+  },
+  "python_unittest": true
+}

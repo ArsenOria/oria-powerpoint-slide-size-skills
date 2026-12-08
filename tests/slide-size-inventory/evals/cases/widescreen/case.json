@@ -1,0 +1,7 @@
+{
+  "script": "skills/slide-size-inventory/scripts/inventory_pptx.py",
+  "args": [
+    "widescreen-brief.pptx"
+  ],
+  "expected": "expected.md"
+}

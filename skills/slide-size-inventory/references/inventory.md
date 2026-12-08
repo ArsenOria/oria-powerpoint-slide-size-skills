@@ -1,0 +1,7 @@
+# PowerPoint slide-size inventory
+
+Run `python3 scripts/inventory_pptx.py path/to/presentation.pptx` from the skill folder. It prints schema version 1 JSON. `canvas_emu` gives the deck width and height in English Metric Units (EMU). One inch is 914,400 EMU, one centimeter is 360,000 EMU, and one millimeter is 36,000 EMU. `aspect_ratio` is the pair of exact canvas dimensions reduced to whole numbers.
+
+Each `slides` record identifies its presentation order and XML part. Each `objects` record carries the shape ID, name, and type. For directly positioned, unrotated shapes, pictures, connectors, and graphic frames, `box_emu` gives `x`, `y`, `width`, and `height`, measured from the slide’s top-left corner. For groups, rotations, placeholders, and unsupported or missing geometry, inspect the `unassessed` reason. Review theme, layout, and master content in PowerPoint. The inventory reads slide-local geometry, and graphic-frame bounds cover the frame rather than the content rendered within it.
+
+The inventory follows internal package relationships in presentation order. It reads PresentationML XML in the supplied `.pptx`, with a 16 MiB limit per XML part. The inventory records source coordinates as integers, including any negative offsets. Use the resulting JSON for resize preflight. [Microsoft presentation structure](https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentations)

@@ -1,0 +1,13 @@
+{
+  "skill": "slide-resize-preflight",
+  "should_trigger": [
+    "Check which boxes in this inventory will cross a 10 by 7.5-inch target under centered fill.",
+    "Preflight a resize of these PowerPoint object coordinates from widescreen to standard.",
+    "Compare fit and fill before I change slide size."
+  ],
+  "should_not_trigger": [
+    "Read the current aspect ratio directly from this PPTX.",
+    "Export a styled PowerPoint deck for the client.",
+    "Write a talk track for slide three."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "skill-comparison",
+  "right_title": "Oria connector",
+  "right_kind": "documented",
+  "story": {
+    "headline": ["PowerPoint", "slide size"],
+    "description": "Read a deck’s dimensions and check which objects could cross the target canvas edge.",
+    "result": {
+      "label": "Claude resize preflight",
+      "value": "1 note could clip",
+      "detail": "The model places the Handoff note 0.917 in beyond the left edge in centered fill."
+    },
+    "draft": {
+      "label": "Existing PowerPoint deck",
+      "headline": "Dispatch checklist",
+      "rows": [["Source slide size", "13.333 × 7.5 in"], ["Requested slide size", "10 × 7.5 in"], ["Projection model", "Centered fill"]],
+      "note": "The Handoff note starts close to the source slide’s left edge.",
+      "highlight": true
+    },
+    "slide": {
+      "eyebrow": "PowerPoint / Resize preflight",
+      "headline": "One note could clip at 4:3",
+      "label": "Illustrative slide brief for Oria",
+      "exhibit": {
+        "type": "aspects",
+        "before": {"width": 12192000, "height": 6858000, "label": "16:9", "caption": "Source · 13.333 × 7.5 in"},
+        "after": {"width": 9144000, "height": 6858000, "label": "4:3", "caption": "Target · 10 × 7.5 in"}
+      },
+      "note": "Source: synthetic deck. Centered fill is a local projection model."
+    },
+    "flow": ["Inspect the native slide size", "Check the target for clipping", "Use the findings in an Oria brief"]
+  }
+}

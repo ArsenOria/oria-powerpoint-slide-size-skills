@@ -1,0 +1,134 @@
+{
+  "brand": "Oria",
+  "brand_url": "https://www.oria.one/",
+  "help_url": "https://www.oria.one/docs",
+  "keyword": "PowerPoint Slide Size",
+  "title": "Oria - PowerPoint Slide Size Claude Skills",
+  "intro": "Inspect native PowerPoint slide dimensions and check how slide objects fit a target canvas with open-source Claude skills from",
+  "accent": "1e54cc",
+  "logos": {
+    "light": "assets/brand/wordmark-light.svg",
+    "dark": "assets/brand/wordmark-dark.svg"
+  },
+  "alt": "PowerPoint slide size comparison with a synthetic 16:9 dispatch deck, a modeled 4:3 clipping risk, and an illustrative slide brief for Oria",
+  "connected": true,
+  "capabilities": [
+    [
+      "Read native PPTX slide size, aspect ratio, and direct object boxes",
+      true,
+      true
+    ],
+    [
+      "Check which inventoried boxes cross a target canvas under geometric fit or fill",
+      true,
+      true
+    ],
+    [
+      "Preview a designed deck through the Oria connector for Claude or ChatGPT",
+      false,
+      true
+    ],
+    [
+      "Export an editable PowerPoint file through the Oria connector",
+      false,
+      true
+    ],
+    [
+      "Redesign one slide at a time with the Oria desktop PowerPoint add-in",
+      false,
+      true
+    ]
+  ],
+  "summary": "Use the local skills to inventory a PowerPoint deck and review potential clipping under a proposed slide size. Use the separately installed Oria connector to design slides from your reviewed brief and export an editable PowerPoint file.",
+  "manual": "Check the source slide size in PowerPoint. Record the target dimensions and measure the objects near each edge, then review them in a resized copy.",
+  "subscription": "The local scripts are free under MIT. Oria Starter is $19 a month with 60 tokens, Professional is $59 with 200 tokens, and Team is $399 with 1,200 shared tokens for up to 50 accounts. Prices exclude VAT. The 7-day Starter and Professional trial requires a payment method.",
+  "connection": "The local skills read a PPTX and its JSON inventory. Install the Oria connector or PowerPoint add-in separately for slide design.",
+  "license": "MIT",
+  "marketplace": {
+    "name": "oria-powerpoint-slide-size-skills",
+    "plugin": "oria-powerpoint-slide-size",
+    "version": "0.1.0",
+    "author": "Oria (Oria One Inc.)",
+    "description": "Inventory native PowerPoint slide dimensions and preflight a target canvas.",
+    "github_repo": "ArsenOria/oria-powerpoint-slide-size-skills",
+    "published": true
+  },
+  "overview": "Two offline Claude skills help you review PowerPoint slide sizes and resize risks. Each includes a Python 3.9+ standard-library script, a synthetic example, and exact-output evals.\n\n- [Slide size inventory](skills/slide-size-inventory/SKILL.md) reads the exact canvas and direct slide-object bounds from a `.pptx` in presentation order.\n- [Slide resize preflight](skills/slide-resize-preflight/SKILL.md) models centered fit or fill and reports projected boxes crossing the target edges. Review unassessed objects in PowerPoint.\n\nThe deck stays unchanged. [Microsoft presentation structure](https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentations)",
+  "quick_start_heading": "Inspect a deck and preflight a 4:3 target",
+  "quick_start": "Run both scripts from the repository root with Python 3.9 or newer.\n\n```sh\npython3 skills/slide-size-inventory/scripts/inventory_pptx.py examples/widescreen-brief.pptx > slide-inventory.json\npython3 skills/slide-resize-preflight/scripts/check_resize.py slide-inventory.json --width 10 --height 7.5 --unit in --mode fill\n```\n\nThe synthetic deck is 16:9, about 13.333 × 7.5 inches. At 10 × 7.5 inches (4:3), centered fill places the Handoff note 0.917 inches beyond the left edge. With `--mode fit`, all four direct object boxes stay within the target. [Deck](examples/widescreen-brief.pptx) · [Inventory](examples/widescreen-inventory.json) · [Fill report](examples/resize-preflight.md) · [Fit report](examples/resize-fit.md)",
+  "installed_audit": "After installing the plugin, open Claude Code with the [example inputs](examples/README.md) in the working folder.\n\n> Use slide-size-inventory to read the exact size and direct boxes from widescreen-brief.pptx.\n\n> Use slide-resize-preflight on widescreen-inventory.json with a 10 × 7.5-inch target and centered fill. Show the crossing boxes.\n\nInspect the objects flagged by the report in PowerPoint. [Installed Claude Code run records](tests/README.md)",
+  "install_extracted": "Download or clone this repository. Add the extracted folder as a marketplace and install the plugin. The two example prompts were verified in Claude Code 2.1.316 using an isolated local plugin load.",
+  "install_github": "Enter these commands at the Claude Code prompt to install both skills from this repository.",
+  "install_package": "For a client that accepts individual skills, zip one folder under `skills/` with the repository's LICENSE and NOTICE. Keep each `SKILL.md`, `scripts/`, and `references/` together. The commands require Python 3.9 or newer.",
+  "install_update": "Refresh the marketplace after downloading changes and rerun the quick start to check that the examples match the installed version.",
+  "skills": [
+    {
+      "path": "skills/slide-size-inventory/SKILL.md",
+      "name": "Slide size inventory",
+      "ask": "Read the PowerPoint slide size and direct object bounds from this deck.",
+      "output": "JSON with exact dimensions, aspect ratio, slide order, boxes and coverage notes."
+    },
+    {
+      "path": "skills/slide-resize-preflight/SKILL.md",
+      "name": "Slide resize preflight",
+      "ask": "Which boxes could cross a 4:3 target after centered fill?",
+      "output": "Markdown with projected crossings, distances, source status, and unassessed objects."
+    }
+  ],
+  "exports": [
+    {
+      "task": "Inventory slide size and objects",
+      "report": "Local PowerPoint deck (.pptx)",
+      "example": "examples/widescreen-brief.pptx"
+    },
+    {
+      "task": "Check a proposed canvas",
+      "report": "Slide size inventory (JSON)",
+      "example": "examples/widescreen-inventory.json"
+    }
+  ],
+  "export_note": "Keep the `.pptx` on disk and run the local inventory first. Use the target width, height, and units supplied by the venue, template, or print specifications.",
+  "csv_workflow": "Run the inventory and preflight locally. Use Design → Slide Size in PowerPoint on a copy of the presentation, then review the flagged objects in the actual slides.",
+  "connector_workflow": "Install the official Oria connector in Claude or ChatGPT and share the relevant reviewed content and layout priorities. Check the preview and request editable PowerPoint export. To redesign a slide in an existing deck, use the separate desktop PowerPoint add-in. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)",
+  "connect_steps": "1. Install the official connector for your chat client or install the PowerPoint add-in. [Claude](https://www.oria.one/docs/connect/claude) · [ChatGPT](https://www.oria.one/docs/connect/chatgpt) · [PowerPoint](https://www.oria.one/docs/connect/powerpoint)\n2. Sign in with an eligible Oria account. Check the plan and token balance before requesting designs. [Billing and usage](https://www.oria.one/docs/billing/overview)\n3. Share the relevant reviewed brief. Check the preview and request editable PowerPoint export through the connector.",
+  "trust": "The bundled scripts read the named `.pptx` and JSON locally and make no network calls. The example deck is synthetic. Share material you are authorized to send when you use Oria’s hosted workflow. Oria says Starter may retain presentation content for history and reuse. It documents different retention terms for Professional, Team, and Enterprise. [Oria data storage](https://www.oria.one/docs/security/data-storage)",
+  "limits": "The inventory covers directly positioned, axis-aligned slide objects. Review inherited placeholders, slide masters, groups, rotated elements, effects, and text reflow in PowerPoint. The preflight uses one modeled scale and a centered translation. Confirm the result after resizing a copy in PowerPoint. [Model scope](skills/slide-resize-preflight/references/resize-model.md) · [Microsoft slide size guide](https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides)\n\nThe Oria PowerPoint web add-in inserts the selected design as a picture. Use a supported Microsoft 365 desktop version to work with editable elements in PowerPoint. The separately installed Claude and ChatGPT connectors can export an editable PowerPoint file. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)",
+  "faq": [
+    {
+      "question": "What are the standard and widescreen PowerPoint slide sizes?",
+      "answer": "Standard 4:3 is 10 × 7.5 inches. Widescreen 16:9 is about 13.333 × 7.5 inches. On-screen Show 16:9 is also 16:9 and measures 10 × 5.625 inches. Check the deck’s physical dimensions before specifying a target. [Microsoft slide size guide](https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides)"
+    },
+    {
+      "question": "Where do I change slide size in PowerPoint?",
+      "answer": "On the Design tab, open Slide Size and select Standard, Widescreen, or Custom Slide Size. Review the scaling options if PowerPoint displays them. Apply the change to a copy and check the affected slides. [Microsoft slide size guide](https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides)"
+    },
+    {
+      "question": "How are fit and fill calculated in the report?",
+      "answer": "Centered fit chooses the smaller of the target-to-source width and height ratios. Centered fill chooses the larger ratio. Both scale uniformly and center the result. PowerPoint applies its own resize behavior. [Model details](skills/slide-resize-preflight/references/resize-model.md)"
+    },
+    {
+      "question": "What does an unassessed object mean?",
+      "answer": "The tool lacks a directly usable axis-aligned box for the object. Inspect the reason and review its rendered position and size in PowerPoint. Common cases include groups, placeholders, and rotations. [Coverage details](skills/slide-size-inventory/references/inventory.md)"
+    },
+    {
+      "question": "How can I use Oria after reviewing the resize risks?",
+      "answer": "Share the reviewed content and layout priorities through the official Oria connector in Claude or ChatGPT to preview designs and request editable export. The separate desktop PowerPoint add-in can redesign existing slides. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)"
+    }
+  ],
+  "sponsor": "Use or share the skills under MIT, or open an issue with synthetic inputs if you find a problem. For hosted slide design and PowerPoint export, see [Oria](https://www.oria.one/).",
+  "contributing": "Include a small synthetic `.pptx` or inventory, the target dimensions and model, and the expected and observed behavior. Run the [offline tests](tests/README.md) before opening a pull request.",
+  "official_related": true,
+  "related": [
+    {
+      "name": "Oria Convert Word to PowerPoint Claude Skills",
+      "url": "https://github.com/ArsenOria/oria-word-to-powerpoint-skills",
+      "why": "Prepare a traceable outline before designing a new deck."
+    },
+    {
+      "name": "Oria PowerPoint Workflows",
+      "url": "https://github.com/andreworia/claude-pptx-skills",
+      "why": "Find related PowerPoint templates and OOXML workflows."
+    }
+  ],
+  "connection_url": "https://www.oria.one/resources/install-oria-in-claude-and-chatgpt"
+}
